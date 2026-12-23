@@ -6,8 +6,11 @@
 body{margin:0;background:#000;color:white;overflow:hidden;font:16px system-ui;touch-action:none;user-select:none}
 canvas{position:absolute;top:50%;left:50%;width:min(100dvh,60vw)!important;height:min(100vw,166.666667dvh)!important;transform:translate(-50%,-50%) rotate(-90deg);touch-action:none}
 output{position:fixed;inset:40% 8% auto;text-align:center;background:#121820;padding:1em;border-radius:12px}
+a{color:#ffda79}output{max-width:28rem;margin:auto;z-index:3}#cloud{position:fixed;inset:auto 0 env(safe-area-inset-bottom);text-align:center;background:#102329;color:#f5fffc;font:14px system-ui;padding:4px}button{font:600 15px system-ui;border:0;border-radius:8px;background:#ffda79;padding:8px 11px;color:#113439;cursor:pointer}
+body:has(#cloud:not([hidden])) canvas{top:calc((100dvh - 68px - env(safe-area-inset-bottom))/2);width:min(calc(100dvh - 68px - env(safe-area-inset-bottom)),60vw)!important;height:min(100vw,calc((100dvh - 68px - env(safe-area-inset-bottom))*5/3))!important}
 </style>
 <canvas width="480" height="800" aria-label="Little Big City"></canvas>
 <output>Little Big City…</output>
+<div hidden id="cloud"><button id="save">Salvar cidade</button> <span id="notice" role="status"></span></div>
 <script>var require</script>
 <script type="module" src="./main.js"></script></html>

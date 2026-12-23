@@ -16,6 +16,7 @@ jobs:
       - run: python3 tools/test_build.py
       - run: python3 tools/build.py && node --check dist/main.js
       - run: node tools/test_lab.mjs
+      - run: node --check dist/city.js
       - uses: actions/upload-pages-artifact@v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

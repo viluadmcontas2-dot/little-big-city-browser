@@ -44,3 +44,9 @@ Execute `python tools/extract.py` para abrir as 55 entradas em `work/reference/`
 [Configurar uma cidade](https://little-big-city-browser.workspace-de-7046.chatgpt.site/lab.html) controla os três recursos iniciais. O modo padrão continua carregando o JAR intacto. No laboratório, apenas os operandos de três instruções em j.N()V mudam em memória. A edição exige o hash esperado de j.class. Atualize o mapa de offsets e o teste se substituir essa classe. Saldos só se aplicam a novas cidades. Uma combinação já usada pode restaurar progresso. Renderização 2× altera a superfície WebGPU, mantendo a geometria e os desenhos originais. Requer mais GPU.
 
 Execute também `node tools/test_lab.mjs` com Node 22 ou superior após o build.
+
+## Uma cidade por conta
+
+[Minha cidade](https://little-big-city-browser.workspace-de-7046.chatgpt.site/?city=1) usa a identidade do ChatGPT no Sites. Use a mesma conta nos dois aparelhos. Ao trocar de aparelho, pressione **Salvar cidade**, aguarde a hora de confirmação e abra a página no outro dispositivo. Só a última gravação aceita fica disponível. Se houver divergência, prevalece a primeira gravação aceita pelo servidor. A sessão antiga precisa recarregar e perde alterações locais ainda não salvas. Não é uma sessão multiplayer.
+
+O salvamento automático verifica alterações por toque ou tecla a cada 90 segundos e espera repouso. Não dependa do fechamento da aba para salvar. A cidade local antiga e os testes do laboratório são independentes. O estado da VM contém a sessão completa e depende da versão do motor. Não trocar o motor ou o JAR sem testar migração. O serviço do Sites encaminha a versão pública e mantém a API privada /api/city, com chave por usuário, gravação condicional e teto de 12 MiB. Mudanças de frontend usam Pages. Alterações da API e do armazenamento exigem publicação no Sites.

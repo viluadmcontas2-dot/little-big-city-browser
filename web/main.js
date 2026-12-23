@@ -19,6 +19,9 @@ async function start(){
   const {J2MEWeb} = await import('./runtime/dist/index.js')
   const params=new URLSearchParams(location.search)
   window.cityScale=params.get('scale')==='2'?2:1
+  const cloud=params.get('city')==='1' && params.get('lab')!=='1'
+  const resume=cloud?await (await import('./city.js')).connect():null
+  if(cloud && !resume)return
   let options
   if(params.get('lab')==='1') {
     const {loadLab}=await import('./lab.js')
@@ -26,8 +29,9 @@ async function start(){
   } else {
     const response=await fetch('game.jar')
     if(!response.ok) throw Error('Falha ao abrir o JAR.')
-    options={jar:await response.arrayBuffer(),midletId:'GloftCITY'}
+    options={jar:await response.arrayBuffer(),midletId:cloud?'city-cloud-'+crypto.randomUUID():'GloftCITY'}
   }
+  if(cloud)window.addEventListener("pagehide",e=>{if(!e.persisted)indexedDB.deleteDatabase("j2me-rms-"+options.midletId)},{once:true})
   const game = new J2MEWeb({canvas,...options,performanceMonitor:{enabled:true}})
   // The MIDlet draws landscape on a portrait device. Undo the display rotation for input.
   for(const name of ['touchstart','touchmove','touchend','mousedown','mouseup','mousemove','mouseleave']){
@@ -51,6 +55,7 @@ async function start(){
   }
   await game.start()
   for(const name of ['pointerdown','pointermove','pointerup','pointercancel']) canvas.addEventListener(name,pointer)
+  if(resume)await resume(game)
   status.hidden=true
   window.cityPerformance=()=>game.getPerformanceSnapshot()
 }
