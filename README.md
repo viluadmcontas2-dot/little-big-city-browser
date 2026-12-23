@@ -50,3 +50,9 @@ Execute também `node tools/test_lab.mjs` com Node 22 ou superior após o build.
 [Minha cidade](https://little-big-city-browser.workspace-de-7046.chatgpt.site/?city=1) usa a identidade do ChatGPT no Sites. Use a mesma conta nos dois aparelhos. Ao trocar de aparelho, pressione **Salvar cidade**, aguarde a hora de confirmação e abra a página no outro dispositivo. Só a última gravação aceita fica disponível. Se houver divergência, prevalece a primeira gravação aceita pelo servidor. A sessão antiga precisa recarregar e perde alterações locais ainda não salvas. Não é uma sessão multiplayer.
 
 O salvamento automático verifica alterações por toque ou tecla a cada 90 segundos e espera repouso. Não dependa do fechamento da aba para salvar. A cidade local antiga e os testes do laboratório são independentes. O estado da VM contém a sessão completa e depende da versão do motor. Não trocar o motor ou o JAR sem testar migração. O serviço do Sites encaminha a versão pública e mantém a API privada /api/city, com chave por usuário, gravação condicional e teto de 12 MiB. Mudanças de frontend usam Pages. Alterações da API e do armazenamento exigem publicação no Sites.
+
+## Recursos do jogo
+
+- [Ateliê de sprites](https://little-big-city-browser.workspace-de-7046.chatgpt.site/atlas.html) permite inspecionar módulos, paletas e baixar imagens em 1× e 2×.
+- [Engenharia](engineering/README.md) descreve a montagem verificável, os extratores e as limitações.
+- Execute `python engineering/catalogue.py` depois do build para gerar o ateliê local. A publicação automática já faz isso.

@@ -13,7 +13,7 @@ header{display:flex;align-items:center;gap:12px;font-weight:700}img{border-radiu
 form{padding:35px 40px}h2,legend{font-size:20px;font-weight:750;letter-spacing:-.03em;margin:0 0 15px}label{display:flex;align-items:center;gap:12px;font-weight:600;cursor:pointer}
 .row{padding:9px 0;border-bottom:1px solid #e7eeed}.row:before{content:'';width:13px;height:13px;border-radius:50%;background:var(--ink);box-shadow:inset 0 -2px #0002}
 input[type=number]{margin-left:auto;width:114px;border:1px solid #c8d9d6;border-radius:10px;text-align:right;padding:9px 6px;font:inherit;font-weight:700;color:inherit}
-fieldset{padding:0;border:0;margin:24px 0 20px;display:flex;gap:10px}fieldset label{display:block;flex:1}input[type=radio]{position:absolute;opacity:0}
+fieldset{padding:0;border:0;margin:24px 0 20px;display:flex;gap:10px}fieldset label{display:block;flex:1;min-width:0}fieldset span{padding:10px 3px;font-size:14px}fieldset small{font-size:12px}input[type=radio]{position:absolute;opacity:0}
 span{display:block;padding:10px;border:1px solid #bdd2ce;border-radius:12px;text-align:center}input:checked+span{background:#e5f6f0;color:#09644c;border-color:#147763;box-shadow:0 0 0 1px #147763}input:focus-visible+span{outline:3px solid #cf8211}
 small{font-weight:450;display:block;font-size:14px}button{font:inherit;border:none;border-radius:13px;cursor:pointer;font-weight:700;color:inherit;background:none}button[type=submit]{width:100%;background:#ffd265;border-bottom:4px solid #e4a93a;padding:13px}button:hover{filter:brightness(.94)}footer{margin-top:16px;display:flex;align-items:center;justify-content:space-between;font-size:14px}footer a{color:#28665d}
 @media(max-width:680px){body{padding:12px}main{grid-template-columns:1fr}aside,form{padding:23px}h1{margin:16px 0 8px}aside a{margin-top:14px}img{width:34px}p{font-size:15px}}
@@ -21,7 +21,7 @@ small{font-weight:450;display:block;font-size:14px}button{font:inherit;border:no
 <main>
 <aside><header><img src="icon.png" alt="">Little Big City</header>
 <section><h1>Laboratório<br>de cidade</h1><p>Escolha os recursos iniciais e a escala de renderização. Cada combinação de saldos usa um espaço de teste separado da cidade original.</p></section>
-<a href="https://little-big-city-browser.workspace-de-7046.chatgpt.site/?city=1">Minha cidade na nuvem</a><a href="./">Jogar a versão original</a></aside>
+<a href="./atlas.html">Explorar sprites</a><a href="https://little-big-city-browser.workspace-de-7046.chatgpt.site/?city=1">Minha cidade na nuvem</a><a href="./">Jogar a versão original</a></aside>
 <form action="./">
 <input type="hidden" name="lab" value="1">
 <h2>Recursos iniciais</h2>
@@ -31,7 +31,7 @@ small{font-weight:450;display:block;font-size:14px}button{font:inherit;border:no
 <fieldset><legend>Renderização</legend>
 <label><input type="radio" name="scale" value="1" checked><span>Original<small>800 × 480</small></span></label>
 <label><input type="radio" name="scale" value="2"><span>Escala 2×<small>1600 × 960</small></span></label>
-</fieldset>
+<label><input type="radio" name="scale" value="edges"><span>Scale2x<small>Contornos</small></span></label></fieldset>
 <button type="submit">Abrir cidade de teste</button>
 <footer><button type="reset">Restaurar valores</button><a href="./version.json">Ver versão</a></footer>
 </form></main></html>

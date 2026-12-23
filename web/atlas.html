@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ateliê de sprites · Little Big City</title>
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5ed;color:#193c41;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:28px}header,nav,.fields,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,footer{justify-content:space-between}
+strong{display:flex;align-items:center;gap:10px}img{border-radius:10px}a{color:#146451;font-weight:650;text-underline-offset:4px}
+h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.05em;line-height:1.1;margin:44px 0 10px}
+p{margin:0 0 25px}section{padding:24px;background:white;border-radius:20px}label{font-size:14px;font-weight:bold;display:grid;gap:5px;flex:1}
+button,select{font:inherit;border:1px solid #c6d6ca;border-radius:10px;background:white;color:inherit;padding:11px;cursor:pointer}select{width:100%;font-size:16px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}figure{margin:0;min-width:0}
+.stage{display:grid;place-items:center;position:relative;width:100%;aspect-ratio:1.42;background:repeating-conic-gradient(#173e41 0 25%,#194347 25% 50%) 0/24px 24px;border-radius:12px;overflow:hidden}
+canvas{position:absolute;inset:0;margin:auto;display:block;image-rendering:pixelated;max-width:100%}figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px;font-size:14px;font-weight:650;margin-top:9px}
+#palette{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0 20px}#palette i{width:17px;height:17px;border-radius:4px;border:1px solid #0002}#info{color:#56716d;font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:20px;font-size:14px}#use{background:#ffda79;color:#243e38;padding:10px 15px;text-decoration:none;border-radius:10px}
+@media(max-width:600px){main{padding:16px}section{padding:14px}.pair{gap:8px}.stage{aspect-ratio:1}label{flex-basis:100%}h1{margin-top:26px}nav{font-size:14px}figcaption a{display:block}}
+</style>
+<main><header><strong><img src="icon.png" width="38" height="38" alt="">Little Big City</strong>
+<nav><a href="lab.html">Laboratório</a><a href="./">Jogar</a></nav></header>
+<h1>Ateliê de sprites</h1><p id="summary">Lendo os recursos do jogo…</p>
+<section><div class="fields">
+<label>Conjunto<select id="bank"></select></label>
+<label>Imagem<select id="part"></select></label>
+</div>
+<div class="pair">
+<figure><div class="stage"><canvas id="source"></canvas></div><figcaption>Original<a id="original">Baixar PNG</a></figcaption></figure>
+<figure><div class="stage"><canvas id="scaled"></canvas></div><figcaption>Scale2x<a id="enhanced">Baixar PNG 2×</a></figcaption></figure>
+</div><div id="info" role="status"></div><div id="palette"></div>
+<nav><a id="use" href="./?scale=edges">Jogar com Scale2x</a><a href="./?city=1&amp;scale=edges">Minha cidade com Scale2x</a></nav>
+</section>
+<footer><a href="atlas/missions.json">Missões e tutorial</a><a href="atlas/tables.json">Tabelas de configuração</a><a href="atlas/index.json">Catálogo de sprites</a></footer>
+</main><script type="module" src="atlas.js"></script></html>

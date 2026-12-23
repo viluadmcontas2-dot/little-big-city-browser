@@ -8,6 +8,7 @@ export async function connect(){
   const response=await fetch(endpoint,{cache:'no-store'})
   if(response.status===401){
     message.innerHTML='<strong>Minha cidade</strong><p>Entre com a mesma conta no computador e no celular. Esse espaço começa separado das partidas locais.</p><a target="_top" href="/signin-with-chatgpt?return_to=%2F%3Fcity%3D1">Entrar com ChatGPT</a> · <a href="./">Jogar localmente</a>'
+    message.querySelector("a").href="/signin-with-chatgpt?return_to="+encodeURIComponent("/?city=1"+(window.cityEdges?"&scale=edges":window.cityScale===2?"&scale=2":""))
     return null
   }
   if(![200,204].includes(response.status)||response.headers.get('content-type')!=='application/octet-stream')throw Error('Servidor da cidade indisponível. Tente novamente.')

@@ -16,9 +16,10 @@ const canvas = document.querySelector('canvas')
 const status = document.querySelector('output')
 async function start(){
   if (!navigator.gpu) throw Error('WebGPU indisponível. Abra no Chrome com aceleração gráfica em HTTPS ou localhost.')
-  const {J2MEWeb} = await import('./runtime/dist/index.js')
   const params=new URLSearchParams(location.search)
-  window.cityScale=params.get('scale')==='2'?2:1
+  window.cityEdges=params.get('scale')==='edges'
+  window.cityScale=window.cityEdges || params.get('scale')==='2'?2:1
+  const {J2MEWeb} = await import('./runtime/dist/index.js')
   const cloud=params.get('city')==='1' && params.get('lab')!=='1'
   const resume=cloud?await (await import('./city.js')).connect():null
   if(cloud && !resume)return

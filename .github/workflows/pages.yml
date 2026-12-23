@@ -17,6 +17,10 @@ jobs:
       - run: python3 tools/build.py && node --check dist/main.js
       - run: node tools/test_lab.mjs
       - run: node --check dist/city.js
+      - run: python3 engineering/catalogue.py && node --check dist/atlas.js
+      - run: |
+          for suite in economy map missions storage; do python3 -m unittest discover -s engineering/$suite || exit 1; done
+          python3 engineering/images/dataigp.py testar original/game.jar
       - uses: actions/upload-pages-artifact@v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

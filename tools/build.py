@@ -44,5 +44,9 @@ runtime=out/'runtime/dist/index.js'
 source=runtime.read_text('utf8')
 signature='getRenderScaleForWindow(){return 1}'
 assert source.count(signature)==1
+sample='return textureSample(sourceTexture, sourceSampler, uv);'
+assert source.count(sample)==2 and 'nt=`' in source[:source.index(sample)]
+shader=Path('tools/edges.wgsl').read_text('utf8')
+source=source.replace(sample, '${window.cityEdges ? '+json.dumps(shader)+' : '+json.dumps(sample)+'}',1)
 runtime.write_text(source.replace(signature,'getRenderScaleForWindow(){return window.cityScale===2?2:1}'),encoding='utf8')
 (out/'version.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8')

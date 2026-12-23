@@ -34,3 +34,9 @@ O endereço principal é https://little-big-city-browser.workspace-de-7046.chatg
 - Antes de integrar, execute python tools/test_build.py, python tools/build.py e node --check dist/main.js. Confira se os arquivos alterados correspondem ao pedido. Não publique material de pesquisa privado.
 - Após integrar, aguarde o workflow. Consulte /version.json em cada base e compare commit com git rev-parse origin/main. Verifique a soma SHA-256 de game.jar contra game no inventário.
 - Se o jogo regredir, reverta a alteração com git revert em uma branch e abra PR. Preserve os dados do usuário. Não force push. Uma publicação bem-sucedida não comprova compatibilidade de saves.
+
+## Limites entre componentes
+
+Leia engineering/README.md. O código de referência editável é gerado por engineering/bytecode.py. O ateliê depende de engineering/catalogue.py. Execute-o depois do build, rode as suítes em .github/workflows/pages.yml e confira a seleção de imagens no celular. Em mudanças de saldo, valide o saldo visível no tutorial e preserve o isolamento do laboratório.
+
+O site principal tem API de gravação privada no Sites. O GitHub publica a aplicação e as ferramentas. O serviço /api/city exige uma publicação própria do Worker. Antes de mudanças de persistência, simule dois clientes com a mesma revisão e comprove que a segunda gravação desatualizada recebe 412. Use perfil descartável. Não teste sobre a cidade do proprietário.
