@@ -34,3 +34,7 @@ Há 55 entradas no pacote, inclusive 19 classes ofuscadas. Consulte version.json
 ## Origem
 
 O pacote npm j2me-web 0.1.0 tem SHA-256 0f13b13093e7324a6e898c8364ced190b70590cf0c55b651430c6feb2fcd049d. A escala interna do apresentador foi fixada em 1. Veja docs/ para avisos do motor. O jogo e os recursos pertencem a seus respectivos titulares. Nenhuma licença do motor se estende ao conteúdo do jogo.
+
+### Inspecionar e testar uma alteração
+
+Execute `python tools/extract.py` para abrir as 55 entradas em `work/reference/`. Essa pasta é ignorada pelo Git. Copie somente a entrada a alterar para o mesmo caminho em `overrides/`. Execute `python tools/test_build.py` para validar o mecanismo em uma cópia descartável, depois `python tools/build.py` para conferir a edição real. O teste automático verifica isolamento, restauração e rejeição de nomes inválidos. A qualidade visual e o comportamento dentro do jogo continuam exigindo teste no navegador.
