@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de cidade · Little Big City</title>
+<link rel="icon" href="./icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;color:#143b43;background:#eff6ef;min-height:100svh;display:grid;place-items:center;padding:24px}
+main{width:min(100%,930px);background:white;display:grid;grid-template-columns:42% 1fr;overflow:hidden;border-radius:25px;box-shadow:0 18px 60px #1245361a}
+aside{padding:36px;color:#fff;background:#10484a;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+aside:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(30deg,transparent 0 48px,#95e8d420 49px 50px),repeating-linear-gradient(-30deg,transparent 0 48px,#95e8d420 49px 50px);z-index:-1}
+header{display:flex;align-items:center;gap:12px;font-weight:700}img{border-radius:12px;width:48px}h1{font-size:clamp(33px,4.5vw,48px);line-height:1.02;letter-spacing:-.045em;margin:36px 0 14px}p{margin:0;color:#d4ebe8}aside a{color:#ffdd80;font-weight:650;margin-top:36px;text-underline-offset:5px}
+form{padding:35px 40px}h2,legend{font-size:20px;font-weight:750;letter-spacing:-.03em;margin:0 0 15px}label{display:flex;align-items:center;gap:12px;font-weight:600;cursor:pointer}
+.row{padding:9px 0;border-bottom:1px solid #e7eeed}.row:before{content:'';width:13px;height:13px;border-radius:50%;background:var(--ink);box-shadow:inset 0 -2px #0002}
+input[type=number]{margin-left:auto;width:114px;border:1px solid #c8d9d6;border-radius:10px;text-align:right;padding:9px 6px;font:inherit;font-weight:700;color:inherit}
+fieldset{padding:0;border:0;margin:24px 0 20px;display:flex;gap:10px}fieldset label{display:block;flex:1}input[type=radio]{position:absolute;opacity:0}
+span{display:block;padding:10px;border:1px solid #bdd2ce;border-radius:12px;text-align:center}input:checked+span{background:#e5f6f0;color:#09644c;border-color:#147763;box-shadow:0 0 0 1px #147763}input:focus-visible+span{outline:3px solid #cf8211}
+small{font-weight:450;display:block;font-size:14px}button{font:inherit;border:none;border-radius:13px;cursor:pointer;font-weight:700;color:inherit;background:none}button[type=submit]{width:100%;background:#ffd265;border-bottom:4px solid #e4a93a;padding:13px}button:hover{filter:brightness(.94)}footer{margin-top:16px;display:flex;align-items:center;justify-content:space-between;font-size:14px}footer a{color:#28665d}
+@media(max-width:680px){body{padding:12px}main{grid-template-columns:1fr}aside,form{padding:23px}h1{margin:16px 0 8px}aside a{margin-top:14px}img{width:34px}p{font-size:15px}}
+</style>
+<main>
+<aside><header><img src="icon.png" alt="">Little Big City</header>
+<section><h1>Laboratório<br>de cidade</h1><p>Escolha os recursos iniciais e a escala de renderização. Cada combinação de saldos usa um espaço de teste separado da cidade original.</p></section>
+<a href="./">Jogar a versão original</a></aside>
+<form action="./">
+<input type="hidden" name="lab" value="1">
+<h2>Recursos iniciais</h2>
+<label class="row" style="--ink:#f5ba34">Moedas<input required name="coins" type="number" min="0" max="32767" value="2000"></label>
+<label class="row" style="--ink:#6f9e51">Notas<input required name="cash" type="number" min="0" max="127" value="10"></label>
+<label class="row" style="--ink:#dd7246">Mercadorias<input required name="goods" type="number" min="0" max="32767" value="200"></label>
+<fieldset><legend>Renderização</legend>
+<label><input type="radio" name="scale" value="1" checked><span>Original<small>800 × 480</small></span></label>
+<label><input type="radio" name="scale" value="2"><span>Escala 2×<small>1600 × 960</small></span></label>
+</fieldset>
+<button type="submit">Abrir cidade de teste</button>
+<footer><button type="reset">Restaurar valores</button><a href="./version.json">Ver versão</a></footer>
+</form></main></html>

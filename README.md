@@ -38,3 +38,9 @@ O pacote npm j2me-web 0.1.0 tem SHA-256 0f13b13093e7324a6e898c8364ced190b70590cf
 ### Inspecionar e testar uma alteração
 
 Execute `python tools/extract.py` para abrir as 55 entradas em `work/reference/`. Essa pasta é ignorada pelo Git. Copie somente a entrada a alterar para o mesmo caminho em `overrides/`. Execute `python tools/test_build.py` para validar o mecanismo em uma cópia descartável, depois `python tools/build.py` para conferir a edição real. O teste automático verifica isolamento, restauração e rejeição de nomes inválidos. A qualidade visual e o comportamento dentro do jogo continuam exigindo teste no navegador.
+
+## Laboratório
+
+[Configurar uma cidade](https://little-big-city-browser.workspace-de-7046.chatgpt.site/lab.html) controla os três recursos iniciais. O modo padrão continua carregando o JAR intacto. No laboratório, apenas os operandos de três instruções em j.N()V mudam em memória. A edição exige o hash esperado de j.class. Atualize o mapa de offsets e o teste se substituir essa classe. Saldos só se aplicam a novas cidades. Uma combinação já usada pode restaurar progresso. Renderização 2× altera a superfície WebGPU, mantendo a geometria e os desenhos originais. Requer mais GPU.
+
+Execute também `node tools/test_lab.mjs` com Node 22 ou superior após o build.

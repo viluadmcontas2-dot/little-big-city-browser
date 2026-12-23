@@ -32,5 +32,17 @@ with zipfile.ZipFile(target) as z:
 for p in ['index.html','main.js','runtime/dist/index.js','runtime/dist/static/wasm/547bbdb238.module.wasm']:
     assert (out/p).stat().st_size
 meta=dict(commit=os.getenv('GITHUB_SHA','local'),original=expected,game=digest(target.read_bytes()),entries=inventory)
-(out/'version.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8')
 print(meta['commit'],meta['game'],len(inventory),'entries')
+
+# One download for the isolated lab. Offsets refer to the original j.N()V constants.
+with zipfile.ZipFile(target) as z, (out/'lab.bin').open('wb') as stream:
+    z.extract('icon.png',out)
+    for entry in inventory:
+        entry['offset']=stream.tell()
+        stream.write(z.read(entry['path']))
+runtime=out/'runtime/dist/index.js'
+source=runtime.read_text('utf8')
+signature='getRenderScaleForWindow(){return 1}'
+assert source.count(signature)==1
+runtime.write_text(source.replace(signature,'getRenderScaleForWindow(){return window.cityScale===2?2:1}'),encoding='utf8')
+(out/'version.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8')

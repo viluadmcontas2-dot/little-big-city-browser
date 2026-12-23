@@ -17,9 +17,18 @@ const status = document.querySelector('output')
 async function start(){
   if (!navigator.gpu) throw Error('WebGPU indisponível. Abra no Chrome com aceleração gráfica em HTTPS ou localhost.')
   const {J2MEWeb} = await import('./runtime/dist/index.js')
-  const response = await fetch('game.jar')
-  if (!response.ok) throw Error('Falha ao abrir o JAR.')
-  const game = new J2MEWeb({canvas,jar:await response.arrayBuffer(),midletId:'GloftCITY',performanceMonitor:{enabled:true}})
+  const params=new URLSearchParams(location.search)
+  window.cityScale=params.get('scale')==='2'?2:1
+  let options
+  if(params.get('lab')==='1') {
+    const {loadLab}=await import('./lab.js')
+    options=await loadLab(params)
+  } else {
+    const response=await fetch('game.jar')
+    if(!response.ok) throw Error('Falha ao abrir o JAR.')
+    options={jar:await response.arrayBuffer(),midletId:'GloftCITY'}
+  }
+  const game = new J2MEWeb({canvas,...options,performanceMonitor:{enabled:true}})
   // The MIDlet draws landscape on a portrait device. Undo the display rotation for input.
   for(const name of ['touchstart','touchmove','touchend','mousedown','mouseup','mousemove','mouseleave']){
     canvas.addEventListener(name, event=>event.stopImmediatePropagation(),true)
