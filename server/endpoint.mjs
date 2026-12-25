@@ -1,7 +1,7 @@
 // ZERO BIG CITY endpoint isolado Ponytail: liga state+envelope num handler
 // fetch (Worker/DO) e num adapter HTTP node p/ teste local. Save descartável.
 // shortcut: auth = token compartilhado opcional; conta/sessão real entra com B/G.
-import { aplicarAcao, importarSave, lerCidade } from './state.mjs';
+import { aplicarIntencao, importarSave, lerCidade } from './state.mjs';
 import { gravarEnvelope, lerEnvelope } from './envelope.mjs';
 
 // Storage de cidade sobre envelope: leitura valida hash e recupera backup;
@@ -50,7 +50,9 @@ export function criarHandler(raw, { token = null } = {}) {
           return json(r.ok ? 201 : 409, r);
         }
         if (sub === '/acao') {
-          const r = await aplicarAcao(storage, id, corpo);
+          // Cliente envia intenção, nunca saldo/delta: servidor decide.
+          if ('saldo' in corpo || 'delta' in corpo) return json(422, { ok: false, erro: 'intencao_invalida' });
+          const r = await aplicarIntencao(storage, id, corpo);
           return json(r.ok ? 200 : r.erro === 'stale' ? 412 : r.erro === 'cidade_inexistente' ? 404 : 422, r);
         }
         return json(404, { ok: false, erro: 'rota_inexistente' });

@@ -39,3 +39,12 @@ export async function importarSave(storage, cidadeId, snapshot, saldo) {
   await storage.put(cidadeId, cidade);
   return { ok: true, versao: 0, saldo };
 }
+
+// Intenção do cliente: servidor decide o delta (whitelist RE). Cliente nunca
+// manda saldo nem delta. Casa popular: +50 moedas/coleta (provado no feed).
+export const INTENCOES = { 'coletar-casa-popular': 50 };
+export async function aplicarIntencao(storage, cidadeId, { key, baseVersao, tipo }) {
+  const delta = INTENCOES[tipo];
+  if (!Number.isInteger(delta)) return { ok: false, erro: 'intencao_desconhecida' };
+  return aplicarAcao(storage, cidadeId, { key, baseVersao, delta, tipo });
+}

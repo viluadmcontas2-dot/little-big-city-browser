@@ -17,24 +17,27 @@ try {
   assert.equal(r.status, 409); // não destrói save existente
 
   // Coleta no PC, retry idempotente no celular: +50 uma vez só.
-  r = await post(pc, '/cidade/teste/acao', { key: 'coleta-1', baseVersao: 0, delta: 50 });
+  r = await post(pc, '/cidade/teste/acao', { key: 'coleta-1', baseVersao: 0, tipo: 'coletar-casa-popular' });
   assert.deepEqual([(await r.json()).saldo, r.status], [2050, 200]);
-  r = await post(celular, '/cidade/teste/acao', { key: 'coleta-1', baseVersao: 0, delta: 50 });
+  r = await post(celular, '/cidade/teste/acao', { key: 'coleta-1', baseVersao: 0, tipo: 'coletar-casa-popular' });
   const dup = await r.json(); assert.equal(dup.duplicada, true); assert.equal(dup.saldo, 2050);
 
   // Stale do celular rejeitado 412 sem mutar; relê e aplica.
-  r = await post(celular, '/cidade/teste/acao', { key: 'gasto-1', baseVersao: 0, delta: -200 });
+  r = await post(celular, '/cidade/teste/acao', { key: 'coleta-2', baseVersao: 0, tipo: 'coletar-casa-popular' });
   assert.equal(r.status, 412);
   let cidade = (await (await celular('/cidade/teste')).json()).cidade;
   assert.deepEqual([cidade.saldo, cidade.versao], [2050, 1]);
-  r = await post(celular, '/cidade/teste/acao', { key: 'gasto-1', baseVersao: cidade.versao, delta: -200 });
-  assert.equal((await r.json()).saldo, 1850);
+  r = await post(celular, '/cidade/teste/acao', { key: 'coleta-2', baseVersao: cidade.versao, tipo: 'coletar-casa-popular' });
+  assert.equal((await r.json()).saldo, 2100);
+  // Cliente mandando saldo/delta é recusado sem mutar.
+  r = await post(pc, '/cidade/teste/acao', { key: 'trapaca', baseVersao: 2, saldo: 999999 });
+  assert.equal(r.status, 422);
 
   // Corrida real dois clientes mesma base: um vence, outro 412.
   cidade = (await (await pc('/cidade/teste')).json()).cidade;
   const [a, b] = await Promise.all([
-    post(pc, '/cidade/teste/acao', { key: 'corrida-pc', baseVersao: cidade.versao, delta: 10 }),
-    post(celular, '/cidade/teste/acao', { key: 'corrida-cel', baseVersao: cidade.versao, delta: 10 }),
+    post(pc, '/cidade/teste/acao', { key: 'corrida-pc', baseVersao: cidade.versao, tipo: 'coletar-casa-popular' }),
+    post(celular, '/cidade/teste/acao', { key: 'corrida-cel', baseVersao: cidade.versao, tipo: 'coletar-casa-popular' }),
   ]);
   assert.deepEqual([a.status, b.status].sort(), [200, 412]);
 
@@ -42,7 +45,7 @@ try {
   const antes = (await (await pc('/cidade/teste')).json()).cidade;
   raw.set('cidade:teste', { schema: 'zero-big-city/envelope', versao: 1, hash: '0'.repeat(64), estado: { saldo: 999999, versao: 99 } });
   cidade = (await (await celular('/cidade/teste')).json()).cidade;
-  assert.equal(cidade.saldo, antes.saldo - 10); // backup = revisão anterior
+  assert.equal(cidade.saldo, antes.saldo - 50); // backup = revisão anterior
   assert.ok(cidade.eventos.length >= 2);
   console.log('endpoint.test.mjs OK dois clientes HTTP/idempotência/stale/corrida/recuperação');
 } finally { server.close(); }
