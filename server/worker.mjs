@@ -40,5 +40,3 @@ export default {
     return new Response(res.body, { status: res.status, headers });
   }
 };
-
---3f2c9f16ce9fa09f2a2b69cdc801ed630402ed07a109948f05131f58e177--
